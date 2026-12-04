@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Men's joy マニュアルベース</title>
+<style>
+  :root {
+    --bg-main: #091121;
+    --bg-header: #070e1c;
+    --bg-card: #121c30;
+    --bg-card-hover: #17243d;
+    --bg-input: #10192b;
+    --border: #26344f;
+    --border-focus: #5b7bb2;
+    --text-primary: #eef3fb;
+    --text-secondary: #9aa9c4;
+    --text-muted: #6f809e;
+    --btn-primary-bg: #dbe5f4;
+    --btn-primary-text: #0b1426;
+    --btn-secondary-bg: #17233a;
+    --btn-secondary-text: #dbe5f4;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 14, 28, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .motto-box {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .motto-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .motto-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Status & Utility bar */
+  .status-bar {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 10px 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+  }
+
+  .sync-pill.connected {
+    border-color: rgba(52, 211, 153, 0.35);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .sync-pill.local {
+    border-color: rgba(251, 191, 36, 0.35);
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .util-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .util-btn {
+    background: var(--btn-secondary-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .util-btn:active {
+    transform: scale(0.98);
+  }
+
+  .util-btn.highlight {
+    color: var(--accent);
+    border-color: rgba(96, 165, 250, 0.4);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 18px 16px 64px;
+  }
+
+  .page-heading {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 4px 0 18px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Primary Mode Tabs */
+  .mode-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tab {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .mode-tab.active {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-bg);
+  }
+
+  /* Cards & Panels */
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .panel-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: var(--text-primary);
+  }
+
+  /* Form Controls (16px+ prevents iOS Safari auto-zoom) */
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+  }
+
+  .field-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa9c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  textarea.small-area {
+    min-height: 88px;
+  }
+
+  /* Dropzone matching reference screenshot */
+  .dropzone {
+    border: 1.5px dashed #3b4e70;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background: rgba(16, 25, 43, 0.6);
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .file-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    background: var(--bg-input);
+    flex-wrap: wrap;
+  }
+
+  .file-btn {
+    background: #5c6678;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .file-status-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    flex: 1;
+    min-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dropzone-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 10px 0 0;
+    line-height: 1.5;
+  }
+
+  .pending-file-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pending-file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #17233b;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .pending-file-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pending-thumb {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: #0b1324;
+  }
+
+  .pending-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: #213152;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .pending-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+
+  .pending-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .remove-file-btn {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 6px;
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Buttons */
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 46px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: var(--radius-md);
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .btn-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 10px 6px;
+    min-height: 44px;
+  }
+
+  /* Search & Filter area */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .filter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .filter-chip {
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .filter-chip.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(96, 165, 250, 0.55);
+  }
+
+  .list-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 2px 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+
+  .sort-select {
+    width: auto;
+    min-width: 150px;
+    padding: 7px 34px 7px 12px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+
+  /* Manual Cards */
+  .manual-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .manual-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .manual-card:hover {
+    background: var(--bg-card-hover);
+    border-color: #3a4f78;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #1d2b47;
+    color: #c8d7f0;
+    border: 1px solid #2e4166;
+  }
+
+  .badge.sub {
+    background: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.3);
+  }
+
+  .badge.media {
+    background: rgba(52, 211, 153, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.28);
+  }
+
+  .badge.yt {
+    background: rgba(248, 113, 113, 0.15);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .manual-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #f8fafc;
+    line-height: 1.4;
+  }
+
+  .manual-card-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-wrap;
+  }
+
+  .manual-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+  }
+
+  /* Footer link matching screenshot */
+  .app-footer {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(38, 52, 79, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    font-size: 14px;
+    padding: 6px 0;
+    cursor: pointer;
+  }
+
+  .footer-version {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.82);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  @media (min-width: 680px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: #0f182a;
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 780px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @media (min-width: 680px) {
+    .modal-sheet {
+      border-radius: 18px;
+      max-height: 88vh;
+    }
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #0b1324;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .modal-close {
+    background: #1b2842;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .modal-body {
+    padding: 18px 16px 28px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+  }
+
+  /* Detail view content */
+  .detail-body-text {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    font-size: 15px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 12px 0 18px;
+  }
+
+  .detail-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* YouTube Embed */
+  .yt-card {
+    background: #0a101f;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .yt-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+
+  .yt-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .yt-card-footer {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .yt-card-footer a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* Image gallery */
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .image-thumb-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .image-thumb-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .image-thumb-cap {
+    font-size: 11px;
+    color: var(--text-secondary);
+    padding: 5px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* File Attachment Cards (PDF / Video / Other) */
+  .file-attach-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .file-attach-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .file-attach-name {
+    font-size: 14px;
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  .file-attach-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .pdf-preview-box {
+    margin-top: 10px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+  }
+
+  .pdf-preview-box iframe {
+    width: 100%;
+    height: 460px;
+    border: 0;
+    display: block;
+    background: #fff;
+  }
+
+  .pdf-preview-box video {
+    width: 100%;
+    max-height: 420px;
+    display: block;
+  }
+
+  .ext-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 14px;
+    word-break: break-all;
+    margin-bottom: 8px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .lightbox-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Toast & Loading Overlay */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: #1d2c49;
+    color: #f8fafc;
+    border: 1px solid #3f5885;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast.error {
+    background: #3a1720;
+    border-color: #f87171;
+    color: #fecaca;
+  }
+
+  .toast.success {
+    background: #103329;
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    background: rgba(6, 11, 22, 0.78);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .loading-overlay.open {
+    display: flex;
+  }
+
+  .spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid rgba(219, 229, 244, 0.2);
+    border-top-color: #dbe5f4;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .diag-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+    white-space: pre-wrap;
+  }
+
+  .diag-box.ok {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+  }
+
+  .diag-box.ng {
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #2b3b5a;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+
+  .switch input:checked + .slider {
+    background: #3b82f6;
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <h1 class="brand-title" id="headerSalonName">Men's joy</h1>
+    <div class="motto-box">
+      <span class="motto-label">理念</span>
+      <span class="motto-text" id="headerMotto">なりたいを叶える</span>
+    </div>
+  </div>
+</header>
+
+<div class="status-bar">
+  <div class="sync-pill local" id="syncStatusPill">
+    <span class="sync-dot"></span>
+    <span id="syncStatusText">ローカル保存モード</span>
+  </div>
+  <div class="util-actions">
+    <button type="button" class="util-btn" id="btnRefreshCloud" title="クラウドから最新を取得">↻ 最新取得</button>
+    <button type="button" class="util-btn highlight" id="btnOpenCloudModal">☁ ウェブアプリ公開・連携</button>
+    <button type="button" class="util-btn" id="btnOpenSettingsModal">⚙ 分類・設定</button>
+  </div>
+</div>
+
+<main class="container">
+  <h2 class="page-heading" id="mainPageHeading">資料を検索・閲覧</h2>
+
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab active" id="tabBrowse" role="tab" aria-selected="true">資料を検索・閲覧</button>
+    <button type="button" class="mode-tab" id="tabAdd" role="tab" aria-selected="false">資料を追加</button>
+  </div>
+
+  <!-- ========== 閲覧・検索ビュー ========== -->
+  <section id="viewBrowse">
+    <div class="panel">
+      <div class="field">
+        <input type="search" id="searchInput" placeholder="キーワード検索（タイトル・本文・項目・ファイル名）">
+      </div>
+      <div class="filter-grid">
+        <div>
+          <select id="filterCategory" aria-label="区分で絞り込み"></select>
+        </div>
+        <div>
+          <select id="filterSubcategory" aria-label="技術項目で絞り込み"></select>
+        </div>
+        <div>
+          <select id="filterType" aria-label="マニュアルの種類で絞り込み"></select>
+        </div>
+      </div>
+      <div class="chip-row" id="mediaFilterChips">
+        <button type="button" class="filter-chip active" data-media="all">すべて</button>
+        <button type="button" class="filter-chip" data-media="youtube">▶ YouTube動画</button>
+        <button type="button" class="filter-chip" data-media="pdf">📄 PDFあり</button>
+        <button type="button" class="filter-chip" data-media="image">🖼 画像あり</button>
+      </div>
+    </div>
+
+    <div class="list-meta-bar">
+      <span id="resultCountText">0件の資料</span>
+      <select id="sortSelect" class="sort-select" aria-label="並び替え">
+        <option value="updated_desc">更新が新しい順</option>
+        <option value="created_desc">作成が新しい順</option>
+        <option value="title_asc">タイトル順</option>
+      </select>
+    </div>
+
+    <div class="manual-list" id="manualList"></div>
+  </section>
+
+  <!-- ========== 資料を追加・編集ビュー ========== -->
+  <section id="viewAdd" class="hidden">
+    <form id="manualForm" novalidate>
+      <div class="panel">
+        <h3 class="panel-title">保存先の分類</h3>
+        <div class="field">
+          <label class="field-label" for="inputCategory">区分</label>
+          <select id="inputCategory" required></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="inputSubcategory">技術項目</label>
+          <select id="inputSubcategory" required></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="inputType">マニュアルの種類</label>
+          <select id="inputType" required></select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label class="field-label" for="inputTitle">タイトル</label>
+          <input type="text" id="inputTitle" placeholder="例：曲がる縮毛矯正 アイロンワーク手順" required>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inputBody">本文</label>
+          <textarea id="inputBody" placeholder="手順・薬剤選定・注意点・タイムスケジュールなどを入力してください"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">添付ファイル（PDF・画像・動画）</label>
+          <div class="dropzone" id="dropzone">
+            <div class="file-picker-row">
+              <button type="button" class="file-btn" id="btnTriggerFile">ファイル選択</button>
+              <span class="file-status-text" id="filePickerStatus">選択されていません</span>
+              <input type="file" id="inputFiles" class="hidden" multiple accept=".pdf,image/*,video/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+            </div>
+            <p class="dropzone-note">
+              10件・合計20MBまで。ここにドラッグ＆ドロップできます。<br>
+              ※長尺の技術動画はYouTube「限定公開」にして下の参考リンクへ貼る運用が快適です。
+            </p>
+            <div class="pending-file-list" id="pendingFileList"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inputLinks">参考リンク（YouTube限定公開URLなど）</label>
+          <textarea id="inputLinks" class="small-area" placeholder="https://…（1行に1件）"></textarea>
+          <span class="field-hint">YouTubeの限定公開URLを貼ると、詳細画面に動画プレイヤーが自動で埋め込まれます。</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="btnSaveManual">保存して共有</button>
+          <button type="button" class="btn-link" id="btnCancelEdit">キャンセル</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer class="app-footer">
+    <button type="button" class="footer-link" id="btnOpenPrivacyModal">プライバシーと資料の取り扱い</button>
+    <span class="footer-version" id="footerSyncMeta"></span>
+  </footer>
+</main>
+
+<!-- ========== 資料詳細モーダル ========== -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title" id="detailModalTitle">資料詳細</h3>
+      <button type="button" class="modal-close" data-close="detailModal" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<!-- ========== ウェブアプリ公開・連携モーダル ========== -->
+<div class="modal-backdrop" id="cloudModal" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title">ウェブアプリ公開・連携（GAS）</h3>
+      <button type="button" class="modal-close" data-close="cloudModal" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; font-size:14px; color:var(--text-secondary);">
+        Google Apps Script（GAS）のウェブアプリURLを設定すると、PDFはGoogleドライブへ自動保存され、全スタッフのスマホで即時共有されます。
+      </p>
+
+      <div class="field">
+        <label class="field-label" for="inputGasUrl">GAS ウェブアプリURL（末尾 /exec）</label>
+        <input type="url" id="inputGasUrl" placeholder="https://script.google.com/macros/s/xxxx/exec">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inputGasKey">アクセス合言葉（PASSKEY・任意）</label>
+        <input type="password" id="inputGasKey" placeholder="GAS側のPASSKEYが空なら空欄でOK">
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn-secondary" id="btnPingGas">接続テスト</button>
+        <button type="button" class="btn-primary" id="btnSaveGas">保存して最新を取得</button>
+      </div>
+
+      <div id="gasDiagResult" class="diag-box hidden"></div>
+
+      <div class="divider"></div>
+
+      <h4 style="margin:0 0 8px; font-size:15px;">スタッフ配布用リンクを作成</h4>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);">
+        このアプリを静的ホスティング（GitHub Pages等）で公開している場合、接続情報入りのURLをLINEで送るだけで全スタッフがワンタップで連携できます。
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btnCopyStaffLink">閲覧専用スタッフURLをコピー</button>
+        <button type="button" class="btn-secondary" id="btnCopyAdminLink">管理者用URLをコピー</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h4 style="margin:0 0 8px; font-size:15px;">データ同期・連携解除</h4>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btnBulkSyncGas">ローカル資料をクラウドへ一括送信</button>
+        <button type="button" class="btn-danger" id="btnDisconnectGas">連携を解除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 分類・設定・バックアップモーダル ========== -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title">分類・設定・バックアップ</h3>
+      <button type="button" class="modal-close" data-close="settingsModal" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:14px; font-weight:700;">スタッフ閲覧モード</div>
+            <div style="font-size:12px; color:var(--text-secondary);">追加・編集・削除ボタンを隠し誤操作を防ぎます</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleStaffMode">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inputEditPin">編集用パスコード（任意・4〜8桁推奨）</label>
+        <input type="password" id="inputEditPin" placeholder="設定すると追加・編集・削除時に確認を求めます">
+        <span class="field-hint">空欄のまま保存するとパスコード制限なしになります。</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label class="field-label" for="cfgSalonName">サロン名</label>
+        <input type="text" id="cfgSalonName">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfgMotto">理念</label>
+        <input type="text" id="cfgMotto">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfgCategories">区分（1行に1項目）</label>
+        <textarea id="cfgCategories" class="small-area"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfgSubcategories">技術項目（1行に1項目）</label>
+        <textarea id="cfgSubcategories" class="small-area"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfgTypes">マニュアルの種類（1行に1項目）</label>
+        <textarea id="cfgTypes" class="small-area"></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnSaveSettings">設定を保存（クラウド連携時は自動共有）</button>
+
+      <div class="divider"></div>
+
+      <h4 style="margin:0 0 8px; font-size:15px;">JSONバックアップ・復元</h4>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);">
+        全マニュアルデータと分類設定をJSONファイルで書き出し・復元できます。
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btnExportJson">⬇ JSON書き出し</button>
+        <button type="button" class="btn-secondary" id="btnImportJsonTrigger">⬆ JSON読み込み</button>
+        <input type="file" id="inputImportJson" class="hidden" accept=".json,application/json">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== プライバシーと資料の取り扱いモーダル ========== -->
+<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title">プライバシーと資料の取り扱い</h3>
+      <button type="button" class="modal-close" data-close="privacyModal" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body" style="font-size:14px; line-height:1.8; color:var(--text-secondary);">
+      <p style="margin-top:0; color:var(--text-primary); font-weight:700;">社内専用マニュアルの取り扱いルール</p>
+      <ul style="padding-left:20px; margin:0 0 14px;">
+        <li>本アプリ内の技術マニュアル・レシピ・PDF・動画URLはサロンスタッフ専用の機密資料です。</li>
+        <li>YouTube限定公開動画のURLやGoogleドライブの共有リンクを、社外・SNS・お客様へ転送しないでください。</li>
+        <li>お客様の顔や個人情報が特定できる写真・動画を添付する場合は、事前の同意とマスキング（ぼかし等）を徹底してください。</li>
+        <li>退社時はホーム画面のショートカットおよびローカルキャッシュを削除してください。</li>
+      </ul>
+      <p style="margin-bottom:0; font-size:13px;">
+        ※クラウド連携時は、テキストと圧縮画像はサロンのGoogleスプレッドシートへ、PDF・動画等のファイルはGoogleドライブ（MensJoy_Manual_Files）へ保存されます。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 画像拡大ライトボックス ========== -->
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="拡大プレビュー">
+  <div class="lightbox-bar">
+    <span id="lightboxCaption" style="color:#e2e8f0; font-size:13px;"></span>
+    <button type="button" class="btn-secondary" id="btnCloseLightbox">閉じる</button>
+  </div>
+</div>
+
+<!-- ========== ローディング・トースト ========== -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div id="loadingText" style="font-size:15px; font-weight:700;">処理中...</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ================= 定数・デフォルト値 ================= */
+  var LS_MANUALS_KEY = 'mensjoy_manuals_v1';
+  var LS_CONFIG_KEY = 'mensjoy_config_v1';
+  var LS_CLOUD_KEY = 'mensjoy_cloud_v1';
+  var LS_UI_KEY = 'mensjoy_ui_v1';
+
+  var IDB_NAME = 'MensJoyManualFilesDB';
+  var IDB_VERSION = 1;
+  var IDB_STORE = 'files';
+
+  var MAX_FILES = 10;
+  var MAX_TOTAL_BYTES = 20 * 1024 * 1024; // 20MB
+  var GAS_WARN_SINGLE_BYTES = 10 * 1024 * 1024; // 10MB warning for GAS POST stability
+
+  var DEFAULT_CONFIG = {
+    salonName: "Men's joy",
+    motto: 'なりたいを叶える',
+    categories: [
+      '技術マニュアル',
+      '接客・カウンセリング',
+      '薬剤・商品知識',
+      '店舗オペレーション',
+      'その他'
+    ],
+    subcategories: [
+      'カット',
+      'パーマ',
+      '縮毛矯正',
+      'カラー',
+      'ブリーチ',
+      '白髪ぼかし',
+      '脱毛',
+      'ヘッドスパ・ケア',
+      'カウンセリング',
+      '店舗運営',
+      'その他'
+    ],
+    types: [
+      '施術・テクニック',
+      '薬剤選定・レシピ',
+      'タイムスケジュール',
+      '早見表・チェックリスト',
+      'トラブル対処・注意点',
+      '動画解説',
+      'その他'
+    ],
+    editPin: ''
+  };
+
+  /* ================= アプリ状態 ================= */
+  var state = {
+    manuals: [],
+    config: cloneObj(DEFAULT_CONFIG),
+    cloud: { gasUrl: '', key: '', lastSync: '' },
+    ui: { staffMode: false },
+    currentTab: 'browse',
+    mediaFilter: 'all',
+    editingId: null,
+    pendingFiles: [], // { id, name, kind, mimeType, size, dataUrl?, file?, localFileKey?, driveFileId?, driveUrl?, previewUrl?, isExisting? }
+    removedDriveFileIds: [],
+    activeObjectUrls: []
+  };
+
+  /* ================= ユーティリティ ================= */
+  function cloneObj(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function genId(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatBytes(bytes) {
+    var b = Number(bytes) || 0;
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    return (b / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var y = d.getFullYear();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mm = ('0' + d.getMinutes()).slice(-2);
+    return y + '/' + m + '/' + day + ' ' + hh + ':' + mm;
+  }
+
+  function extractYouTubeId(url) {
+    if (!url || typeof url !== 'string') return null;
+    var u = url.trim();
+    var patterns = [
+      /(?:youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/,
+      /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/
+    ];
+    for (var i = 0; i < patterns.length; i++) {
+      var m = u.match(patterns[i]);
+      if (m && m[1]) return m[1];
+    }
+    return null;
+  }
+
+  function detectKind(fileName, mimeType) {
+    var m = String(mimeType || '').toLowerCase();
+    var n = String(fileName || '').toLowerCase();
+    if (m.indexOf('image/') === 0 || /\.(jpg|jpeg|png|gif|webp|heic)$/.test(n)) return 'image';
+    if (m === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+    if (m.indexOf('video/') === 0 || /\.(mp4|mov|webm|m4v)$/.test(n)) return 'video';
+    return 'file';
+  }
+
+  var toastTimer = null;
+  function showToast(msg, type) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (type ? ' ' + type : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      el.classList.remove('show');
+    }, 3200);
+  }
+
+  function setLoading(isOpen, text) {
+    var ov = $('loadingOverlay');
+    $('loadingText').textContent = text || '処理中...';
+    if (isOpen) ov.classList.add('open');
+    else ov.classList.remove('open');
+  }
+
+  function revokeActiveObjectUrls() {
+    for (var i = 0; i < state.activeObjectUrls.length; i++) {
+      try { URL.revokeObjectURL(state.activeObjectUrls[i]); } catch (e) {}
+    }
+    state.activeObjectUrls = [];
+  }
+
+  /* ================= localStorage (安全ラッパー) ================= */
+  function lsGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function lsSet(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      showToast('端末の保存容量上限に近づいています。クラウド連携または不要画像の整理をおすすめします。', 'error');
+      return false;
+    }
+  }
+
+  function persistLocalState() {
+    lsSet(LS_MANUALS_KEY, state.manuals);
+    lsSet(LS_CONFIG_KEY, state.config);
+    lsSet(LS_CLOUD_KEY, state.cloud);
+    lsSet(LS_UI_KEY, state.ui);
+  }
+
+  /* ================= IndexedDB (ローカル大容量ファイル保持) ================= */
+  function openIdb() {
+    return new Promise(function(resolve, reject) {
+      if (!window.indexedDB) {
+        reject(new Error('IndexedDB非対応ブラウザ'));
+        return;
+      }
+      var req = indexedDB.open(IDB_NAME, IDB_VERSION);
+      req.onupgradeneeded = function(ev) {
+        var db = ev.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = function(ev) { resolve(ev.target.result); };
+      req.onerror = function() { reject(req.error || new Error('IDB open error')); };
+    });
+  }
+
+  function idbPutBlob(id, blob, meta) {
+    return openIdb().then(function(db) {
+      return new Promise(function(resolve, reject) {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({
+          id: id,
+          blob: blob,
+          name: (meta && meta.name) || 'file',
+          mimeType: (meta && meta.mimeType) || blob.type || 'application/octet-stream'
+        });
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    });
+  }
+
+  function idbGetBlob(id) {
+    return openIdb().then(function(db) {
+      return new Promise(function(resolve, reject) {
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var req = tx.objectStore(IDB_STORE).get(id);
+        req.onsuccess = function() { resolve(req.result || null); };
+        req.onerror = function() { reject(req.error); };
+      });
+    });
+  }
+
+  function idbDeleteBlob(id) {
+    return openIdb().then(function(db) {
+      return new Promise(function(resolve) {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(id);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { resolve(false); };
+      });
+    }).catch(function() { return false; });
+  }
+
+  /* ================= 画像圧縮・Base64変換 ================= */
+  function readFileAsBase64(fileOrBlob) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() {
+        var res = String(reader.result || '');
+        var idx = res.indexOf(',');
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = function() { reject(new Error('ファイル読み込みに失敗しました')); };
+      reader.readAsDataURL(fileOrBlob);
+    });
+  }
+
+  function compressImageToDataUrl(file, maxDim, quality) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() {
+        var img = new Image();
+        img.onload = function() {
+          var w = img.width;
+          var h = img.height;
+          var limit = maxDim || 1280;
+          if (w > limit || h > limit) {
+            if (w >= h) {
+              h = Math.round((h * limit) / w);
+              w = limit;
+            } else {
+              w = Math.round((w * limit) / h);
+              h = limit;
+            }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            var out = canvas.toDataURL('image/jpeg', quality || 0.78);
+            resolve(out);
+          } catch (e) {
+            resolve(String(reader.result || ''));
+          }
+        };
+        img.onerror = function() { resolve(String(reader.result || '')); };
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = function() { reject(new Error('画像読み込みエラー')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ================= GAS 通信クライアント ================= */
+  function isCloudEnabled() {
+    return Boolean(state.cloud && state.cloud.gasUrl && /^https:\/\/script\.google\.com\/macros\/s\//.test(state.cloud.gasUrl));
+  }
+
+  function gasPost(payload, customUrl, customKey) {
+    var url = (customUrl != null ? customUrl : state.cloud.gasUrl || '').trim();
+    var key = (customKey != null ? customKey : state.cloud.key || '');
+    if (!url) {
+      return Promise.reject(new Error('GAS URLが設定されていません'));
+    }
+    var bodyObj = Object.assign({}, payload, { key: key });
+    // GAS CORSプリフライト回避のため text/plain を使用
+    return fetch(url, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(bodyObj)
+    }).then(function(res) {
+      if (!res.ok) {
+        throw new Error('HTTPエラー (' + res.status + ')');
+      }
+      return res.text();
+    }).then(function(txt) {
+      var data;
+      try {
+        data = JSON.parse(txt);
+      } catch (e) {
+        throw new Error('GASからの応答がJSONではありません。デプロイ設定（アクセスできるユーザー：全員）を確認してください。');
+      }
+      if (!data || data.ok === false) {
+        throw new Error((data && data.error) || 'GAS側でエラーが発生しました');
+      }
+      return data;
+    });
+  }
+
+  function syncFromCloud(silent) {
+    if (!isCloudEnabled()) {
+      if (!silent) showToast('先に「ウェブアプリ公開・連携」からGAS URLを設定してください。', 'error');
+      return Promise.resolve(false);
+    }
+    if (!silent) setLoading(true, 'クラウドから最新マニュアルを取得中...');
+    return gasPost({ action: 'getAll' }).then(function(res) {
+      if (Array.isArray(res.manuals)) {
+        state.manuals = res.manuals.map(normalizeManual);
+      }
+      if (res.config && typeof res.config === 'object') {
+        state.config = mergeConfig(res.config);
+      }
+      state.cloud.lastSync = res.serverTime || new Date().toISOString();
+      persistLocalState();
+      applyConfigToUI();
+      renderManualList();
+      updateSyncUI();
+      if (!silent) showToast('最新の資料を取得しました（' + state.manuals.length + '件）', 'success');
+      return true;
+    }).catch(function(err) {
+      if (!silent) showToast('取得失敗: ' + err.message, 'error');
+      return false;
+    }).finally(function() {
+      if (!silent) setLoading(false);
+    });
+  }
+
+  /* ================= データ正規化 ================= */
+  function mergeConfig(raw) {
+    var cfg = cloneObj(DEFAULT_CONFIG);
+    if (!raw || typeof raw !== 'object') return cfg;
+    if (raw.salonName) cfg.salonName = String(raw.salonName);
+    if (raw.motto) cfg.motto = String(raw.motto);
+    if (Array.isArray(raw.categories) && raw.categories.length) cfg.categories = raw.categories.map(String);
+    if (Array.isArray(raw.subcategories) && raw.subcategories.length) cfg.subcategories = raw.subcategories.map(String);
+    if (Array.isArray(raw.types) && raw.types.length) cfg.types = raw.types.map(String);
+    if (typeof raw.editPin === 'string') cfg.editPin = raw.editPin;
+    return cfg;
+  }
+
+  function normalizeManual(m) {
+    var rawLinks = Array.isArray(m.links) ? m.links : [];
+    var links = rawLinks.map(function(l) {
+      if (typeof l === 'string') return l.trim();
+      if (l && typeof l === 'object' && l.url) return String(l.url).trim();
+      return '';
+    }).filter(Boolean);
+
+    var atts = Array.isArray(m.attachments) ? m.attachments.map(function(a) {
+      return {
+        id: String(a.id || genId('att')),
+        name: String(a.name || 'file'),
+        kind: a.kind || detectKind(a.name, a.mimeType),
+        mimeType: String(a.mimeType || 'application/octet-stream'),
+        size: Number(a.size) || 0,
+        dataUrl: a.dataUrl || '',
+        driveFileId: a.driveFileId || '',
+        driveUrl: a.driveUrl || '',
+        previewUrl: a.previewUrl || '',
+        localFileKey: a.localFileKey || ''
+      };
+    }) : [];
+
+    return {
+      id: String(m.id || genId('m')),
+      category: String(m.category || state.config.categories[0] || ''),
+      subcategory: String(m.subcategory || state.config.subcategories[0] || ''),
+      type: String(m.type || state.config.types[0] || ''),
+      title: String(m.title || '無題'),
+      body: String(m.body || ''),
+      links: links,
+      attachments: atts,
+      createdAt: String(m.createdAt || new Date().toISOString()),
+      updatedAt: String(m.updatedAt || m.createdAt || new Date().toISOString())
+    };
+  }
+
+  /* ================= UI 反映 ================= */
+  function fillSelect(selectEl, items, includeAllLabel) {
+    var prev = selectEl.value;
+    var html = '';
+    if (includeAllLabel) {
+      html += '<option value="">' + escapeHtml(includeAllLabel) + '</option>';
+    }
+    for (var i = 0; i < items.length; i++) {
+      html += '<option value="' + escapeHtml(items[i]) + '">' + escapeHtml(items[i]) + '</option>';
+    }
+    selectEl.innerHTML = html;
+    if (prev && items.indexOf(prev) !== -1) {
+      selectEl.value = prev;
+    } else if (!includeAllLabel && items.length > 0) {
+      selectEl.value = items[0];
+    }
+  }
+
+  function applyConfigToUI() {
+    $('headerSalonName').textContent = state.config.salonName || "Men's joy";
+    $('headerMotto').textContent = state.config.motto || 'なりたいを叶える';
+    document.title = (state.config.salonName || "Men's joy") + ' マニュアルベース';
+
+    fillSelect($('filterCategory'), state.config.categories, '区分：すべて');
+    fillSelect($('filterSubcategory'), state.config.subcategories, '技術項目：すべて');
+    fillSelect($('filterType'), state.config.types, '種類：すべて');
+
+    fillSelect($('inputCategory'), state.config.categories, null);
+    fillSelect($('inputSubcategory'), state.config.subcategories, null);
+    fillSelect($('inputType'), state.config.types, null);
+
+    // スタッフ閲覧モード制御
+    if (state.ui.staffMode) {
+      $('tabAdd').classList.add('hidden');
+      if (state.currentTab === 'add') switchTab('browse');
+    } else {
+      $('tabAdd').classList.remove('hidden');
+    }
+  }
+
+  function updateSyncUI() {
+    var pill = $('syncStatusPill');
+    var txt = $('syncStatusText');
+    var footerMeta = $('footerSyncMeta');
+    if (isCloudEnabled()) {
+      pill.className = 'sync-pill connected';
+      txt.textContent = 'クラウド共有中（GAS）';
+      footerMeta.textContent = state.cloud.lastSync ? '最終同期: ' + formatDate(state.cloud.lastSync) : 'GAS連携済';
+    } else {
+      pill.className = 'sync-pill local';
+      txt.textContent = 'ローカル保存モード';
+      footerMeta.textContent = '未連携（この端末のみ保存）';
+    }
+  }
+
+  function switchTab(tab) {
+    if (tab === 'add' && state.ui.staffMode) {
+      showToast('現在はスタッフ閲覧モードです。設定から解除できます。');
+      return;
+    }
+    state.currentTab = tab;
+    if (tab === 'browse') {
+      $('viewBrowse').classList.remove('hidden');
+      $('viewAdd').classList.add('hidden');
+      $('tabBrowse').classList.add('active');
+      $('tabBrowse').setAttribute('aria-selected', 'true');
+      $('tabAdd').classList.remove('active');
+      $('tabAdd').setAttribute('aria-selected', 'false');
+      $('mainPageHeading').textContent = '資料を検索・閲覧';
+      renderManualList();
+    } else {
+      $('viewBrowse').classList.add('hidden');
+      $('viewAdd').classList.remove('hidden');
+      $('tabBrowse').classList.remove('active');
+      $('tabBrowse').setAttribute('aria-selected', 'false');
+      $('tabAdd').classList.add('active');
+      $('tabAdd').setAttribute('aria-selected', 'true');
+      $('mainPageHeading').textContent = state.editingId ? '資料を編集' : '資料を追加';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function verifyEditPin() {
+    var pin = (state.config.editPin || '').trim();
+    if (!pin) return true;
+    var entered = window.prompt('管理者パスコードを入力してください：');
+    if (entered === null) return false;
+    if (entered.trim() === pin) return true;
+    showToast('パスコードが一致しません。', 'error');
+    return false;
+  }
+
+  /* ================= 検索・一覧描画 ================= */
+  function getFilteredManuals() {
+    var kw = ($('searchInput').value || '').trim().toLowerCase();
+    var cat = $('filterCategory').value;
+    var sub = $('filterSubcategory').value;
+    var typ = $('filterType').value;
+    var media = state.mediaFilter;
+    var sort = $('sortSelect').value;
+
+    var list = state.manuals.filter(function(m) {
+      if (cat && m.category !== cat) return false;
+      if (sub && m.subcategory !== sub) return false;
+      if (typ && m.type !== typ) return false;
+
+      var hasYt = m.links.some(function(u) { return Boolean(extractYouTubeId(u)); });
+      var hasPdf = m.attachments.some(function(a) { return a.kind === 'pdf'; });
+      var hasImg = m.attachments.some(function(a) { return a.kind === 'image'; });
+
+      if (media === 'youtube' && !hasYt) return false;
+      if (media === 'pdf' && !hasPdf) return false;
+      if (media === 'image' && !hasImg) return false;
+
+      if (kw) {
+        var attNames = m.attachments.map(function(a) { return a.name; }).join(' ');
+        var haystack = [m.title, m.body, m.category, m.subcategory, m.type, attNames, m.links.join(' ')].join(' ').toLowerCase();
+        if (haystack.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+
+    list.sort(function(a, b) {
+      if (sort === 'title_asc') {
+        return a.title.localeCompare(b.title, 'ja');
+      }
+      if (sort === 'created_desc') {
+        return String(b.createdAt).localeCompare(String(a.createdAt));
+      }
+      return String(b.updatedAt).localeCompare(String(a.updatedAt));
+    });
+
+    return list;
+  }
+
+  function renderManualList() {
+    var container = $('manualList');
+    var list = getFilteredManuals();
+    $('resultCountText').textContent = list.length + '件の資料（全' + state.manuals.length + '件）';
+
+    if (list.length === 0) {
+      container.innerHTML =
+        '<div class="empty-state">' +
+          '<div style="font-size:16px; font-weight:700; color:var(--text-primary); margin-bottom:6px;">該当する資料がありません</div>' +
+          '<div style="font-size:13px;">検索条件を変えるか、「資料を追加」からマニュアルを登録してください。</div>' +
+        '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      var ytCount = m.links.filter(function(u) { return Boolean(extractYouTubeId(u)); }).length;
+      var pdfCount = m.attachments.filter(function(a) { return a.kind === 'pdf'; }).length;
+      var imgCount = m.attachments.filter(function(a) { return a.kind === 'image'; }).length;
+      var otherCount = m.attachments.length - pdfCount - imgCount;
+
+      html +=
+        '<article class="manual-card" data-manual-id="' + escapeHtml(m.id) + '">' +
+          '<div class="badge-row">' +
+            '<span class="badge">' + escapeHtml(m.category) + '</span>' +
+            '<span class="badge sub">' + escapeHtml(m.subcategory) + '</span>' +
+            '<span class="badge">' + escapeHtml(m.type) + '</span>' +
+            (ytCount ? '<span class="badge yt">▶ 動画 ' + ytCount + '</span>' : '') +
+            (pdfCount ? '<span class="badge media">📄 PDF ' + pdfCount + '</span>' : '') +
+            (imgCount ? '<span class="badge media">🖼 画像 ' + imgCount + '</span>' : '') +
+            (otherCount > 0 ? '<span class="badge media">📎 添付 ' + otherCount + '</span>' : '') +
+          '</div>' +
+          '<h3 class="manual-card-title">' + escapeHtml(m.title) + '</h3>' +
+          (m.body ? '<p class="manual-card-body">' + escapeHtml(m.body) + '</p>' : '') +
+          '<div class="manual-card-footer">' +
+            '<span>更新: ' + escapeHtml(formatDate(m.updatedAt)) + '</span>' +
+            '<span style="color:#93c5fd; font-weight:600;">詳細を見る ›</span>' +
+          '</div>' +
+        '</article>';
+    }
+    container.innerHTML = html;
+  }
+
+  /* ================= 詳細モーダル ================= */
+  function openManualDetail(manualId) {
+    var m = state.manuals.find(function(x) { return x.id === manualId; });
+    if (!m) return;
+
+    revokeActiveObjectUrls();
+    $('detailModalTitle').textContent = m.title;
+
+    var ytLinks = [];
+    var otherLinks = [];
+    for (var i = 0; i < m.links.length; i++) {
+      var ytId = extractYouTubeId(m.links[i]);
+      if (ytId) ytLinks.push({ url: m.links[i], id: ytId });
+      else otherLinks.push(m.links[i]);
+    }
+
+    var images = m.attachments.filter(function(a) { return a.kind === 'image'; });
+    var files = m.attachments.filter(function(a) { return a.kind !== 'image'; });
+
+    var html =
+      '<div class="badge-row">' +
+        '<span class="badge">' + escapeHtml(m.category) + '</span>' +
+        '<span class="badge sub">' + escapeHtml(m.subcategory) + '</span>' +
+        '<span class="badge">' + escapeHtml(m.type) + '</span>' +
+      '</div>' +
+      '<div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">' +
+        '作成: ' + escapeHtml(formatDate(m.createdAt)) + ' ／ 更新: ' + escapeHtml(formatDate(m.updatedAt)) +
+      '</div>';
+
+    if (m.body) {
+      html += '<div class="detail-body-text">' + escapeHtml(m.body) + '</div>';
+    }
+
+    // YouTube埋め込み動画
+    if (ytLinks.length > 0) {
+      html += '<div class="detail-section-title">▶ 技術動画（YouTube限定公開）</div>';
+      for (var y = 0; y < ytLinks.length; y++) {
+        var embedSrc = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytLinks[y].id) + '?rel=0';
+        html +=
+          '<div class="yt-card">' +
+            '<div class="yt-frame-wrap">' +
+              '<iframe src="' + embedSrc + '" title="YouTube動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+            '</div>' +
+            '<div class="yt-card-footer">' +
+              '<span style="color:var(--text-secondary);">再生できない場合はアプリで開いてください</span>' +
+              '<a href="' + escapeHtml(ytLinks[y].url) + '" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    // PDF・動画・その他添付ファイル
+    if (files.length > 0) {
+      html += '<div class="detail-section-title">📄 添付ファイル（PDF・資料）</div>';
+      for (var f = 0; f < files.length; f++) {
+        var att = files[f];
+        var icon = att.kind === 'pdf' ? '📄' : (att.kind === 'video' ? '🎬' : '📎');
+        html +=
+          '<div class="file-attach-card" data-att-id="' + escapeHtml(att.id) + '">' +
+            '<div class="file-attach-top">' +
+              '<div class="file-attach-name">' + icon + ' ' + escapeHtml(att.name) + '</div>' +
+              '<span style="font-size:12px; color:var(--text-secondary);">' + escapeHtml(formatBytes(att.size)) + '</span>' +
+            '</div>' +
+            '<div class="file-attach-btns">';
+
+        if (att.previewUrl || att.localFileKey) {
+          html += '<button type="button" class="btn-secondary btn-toggle-preview" data-manual-id="' + escapeHtml(m.id) + '" data-att-id="' + escapeHtml(att.id) + '">アプリ内でプレビュー</button>';
+        }
+        if (att.driveUrl) {
+          html += '<a class="btn-primary" style="text-decoration:none; font-size:14px; min-height:44px; padding:10px 16px;" href="' + escapeHtml(att.driveUrl) + '" target="_blank" rel="noopener noreferrer">Googleドライブで開く ↗</a>';
+        } else if (att.localFileKey) {
+          html += '<button type="button" class="btn-primary btn-open-local-file" data-local-key="' + escapeHtml(att.localFileKey) + '" data-file-name="' + escapeHtml(att.name) + '">端末で開く</button>';
+        }
+
+        html +=
+            '</div>' +
+            '<div class="pdf-preview-box hidden" id="previewBox_' + escapeHtml(att.id) + '"></div>' +
+          '</div>';
+      }
+    }
+
+    // 画像ギャラリー
+    if (images.length > 0) {
+      html += '<div class="detail-section-title">🖼 添付画像（タップで拡大）</div><div class="image-grid">';
+      for (var g = 0; g < images.length; g++) {
+        var im = images[g];
+        if (im.dataUrl) {
+          html +=
+            '<div class="image-thumb-card" data-lightbox-src="' + escapeHtml(im.dataUrl) + '" data-lightbox-cap="' + escapeHtml(im.name) + '">' +
+              '<img src="' + escapeHtml(im.dataUrl) + '" alt="' + escapeHtml(im.name) + '" loading="lazy">' +
+              '<div class="image-thumb-cap">' + escapeHtml(im.name) + '</div>' +
+            '</div>';
+        }
+      }
+      html += '</div>';
+    }
+
+    // その他参考リンク
+    if (otherLinks.length > 0) {
+      html += '<div class="detail-section-title">🔗 参考リンク</div>';
+      for (var k = 0; k < otherLinks.length; k++) {
+        html += '<a class="ext-link-item" href="' + escapeHtml(otherLinks[k]) + '" target="_blank" rel="noopener noreferrer"><span>' + escapeHtml(otherLinks[k]) + '</span><span>↗</span></a>';
+      }
+    }
+
+    // 編集・削除アクション（閲覧専用モード時は非表示）
+    if (!state.ui.staffMode) {
+      html +=
+        '<div class="divider"></div>' +
+        '<div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">' +
+          '<button type="button" class="btn-secondary" id="btnDetailEdit" data-id="' + escapeHtml(m.id) + '">✏ この資料を編集</button>' +
+          '<button type="button" class="btn-danger" id="btnDetailDelete" data-id="' + escapeHtml(m.id) + '">🗑 削除</button>' +
+        '</div>';
+    }
+
+    $('detailModalBody').innerHTML = html;
+    openModal('detailModal');
+  }
+
+  function handleTogglePreview(manualId, attId, btnEl) {
+    var m = state.manuals.find(function(x) { return x.id === manualId; });
+    if (!m) return;
+    var att = m.attachments.find(function(a) { return a.id === attId; });
+    if (!att) return;
+
+    var box = $('previewBox_' + attId);
+    if (!box) return;
+
+    if (!box.classList.contains('hidden')) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      btnEl.textContent = 'アプリ内でプレビュー';
+      return;
+    }
+
+    if (att.previewUrl) {
+      box.innerHTML = '<iframe src="' + escapeHtml(att.previewUrl) + '" allow="autoplay"></iframe>';
+      box.classList.remove('hidden');
+      btnEl.textContent = 'プレビューを閉じる';
+      return;
+    }
+
+    if (att.localFileKey) {
+      idbGetBlob(att.localFileKey).then(function(rec) {
+        if (!rec || !rec.blob) {
+          showToast('ローカルファイルが見つかりませんでした。', 'error');
+          return;
+        }
+        var objUrl = URL.createObjectURL(rec.blob);
+        state.activeObjectUrls.push(objUrl);
+        if (att.kind === 'video') {
+          box.innerHTML = '<video controls playsinline src="' + objUrl + '"></video>';
+        } else {
+          box.innerHTML = '<iframe src="' + objUrl + '"></iframe>';
+        }
+        box.classList.remove('hidden');
+        btnEl.textContent = 'プレビューを閉じる';
+      }).catch(function() {
+        showToast('ファイル読み込みに失敗しました。', 'error');
+      });
+    }
+  }
+
+  function openLocalFileNewTab(localKey, fileName) {
+    idbGetBlob(localKey).then(function(rec) {
+      if (!rec || !rec.blob) {
+        showToast('ローカルファイルが見つかりませんでした。', 'error');
+        return;
+      }
+      var objUrl = URL.createObjectURL(rec.blob);
+      state.activeObjectUrls.push(objUrl);
+      var win = window.open(objUrl, '_blank');
+      if (!win) {
+        var a = document.createElement('a');
+        a.href = objUrl;
+        a.download = fileName || 'file';
+        a.click();
+      }
+    });
+  }
+
+  /* ================= フォーム（追加・編集） ================= */
+  function resetForm() {
+    state.editingId = null;
+    state.pendingFiles = [];
+    state.removedDriveFileIds = [];
+    $('manualForm').reset();
+    if (state.config.categories.length) $('inputCategory').value = state.config.categories[0];
+    if (state.config.subcategories.length) $('inputSubcategory').value = state.config.subcategories[0];
+    if (state.config.types.length) $('inputType').value = state.config.types[0];
+    $('btnSaveManual').textContent = '保存して共有';
+    renderPendingFiles();
+  }
+
+  function startEditManual(manualId) {
+    if (!verifyEditPin()) return;
+    var m = state.manuals.find(function(x) { return x.id === manualId; });
+    if (!m) return;
+
+    closeModal('detailModal');
+    state.editingId = m.id;
+    state.removedDriveFileIds = [];
+
+    // 既存選択肢に無いカテゴリ値でも失われないよう一時追加
+    ensureOptionExists($('inputCategory'), m.category);
+    ensureOptionExists($('inputSubcategory'), m.subcategory);
+    ensureOptionExists($('inputType'), m.type);
+
+    $('inputCategory').value = m.category;
+    $('inputSubcategory').value = m.subcategory;
+    $('inputType').value = m.type;
+    $('inputTitle').value = m.title;
+    $('inputBody').value = m.body;
+    $('inputLinks').value = m.links.join('\n');
+
+    state.pendingFiles = m.attachments.map(function(a) {
+      return Object.assign({}, a, { isExisting: true });
+    });
+
+    $('btnSaveManual').textContent = '更新して共有';
+    renderPendingFiles();
+    switchTab('add');
+  }
+
+  function ensureOptionExists(selectEl, val) {
+    if (!val) return;
+    for (var i = 0; i < selectEl.options.length; i++) {
+      if (selectEl.options[i].value === val) return;
+    }
+    var opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = val;
+    selectEl.appendChild(opt);
+  }
+
+  function addFilesToPending(fileList) {
+    if (!fileList || fileList.length === 0) return;
+
+    var currentBytes = state.pendingFiles.reduce(function(sum, f) { return sum + (f.size || 0); }, 0);
+    var addedCount = 0;
+
+    var tasks = [];
+    for (var i = 0; i < fileList.length; i++) {
+      (function(file) {
+        if (state.pendingFiles.length + addedCount >= MAX_FILES) {
+          showToast('添付ファイルは最大' + MAX_FILES + '件までです。', 'error');
+          return;
+        }
+        if (currentBytes + file.size > MAX_TOTAL_BYTES) {
+          showToast('合計サイズ上限（20MB）を超えるため「' + file.name + '」を追加できません。', 'error');
+          return;
+        }
+        var kind = detectKind(file.name, file.type);
+        if (kind !== 'image' && file.size > GAS_WARN_SINGLE_BYTES) {
+          showToast('「' + file.name + '」は10MB超です。GAS通信で失敗する場合は圧縮するかYouTube限定公開をご検討ください。');
+        }
+        currentBytes += file.size;
+        addedCount++;
+
+        var item = {
+          id: genId('att'),
+          name: file.name,
+          kind: kind,
+          mimeType: file.type || (kind === 'pdf' ? 'application/pdf' : 'application/octet-stream'),
+          size: file.size,
+          file: file,
+          dataUrl: '',
+          isExisting: false
+        };
+
+        if (kind === 'image') {
+          tasks.push(
+            compressImageToDataUrl(file, 1280, 0.78).then(function(dataUrl) {
+              item.dataUrl = dataUrl;
+              item.mimeType = 'image/jpeg';
+              item.size = Math.round((dataUrl.length * 3) / 4);
+              state.pendingFiles.push(item);
+            })
+          );
+        } else {
+          state.pendingFiles.push(item);
+        }
+      })(fileList[i]);
+    }
+
+    if (tasks.length > 0) {
+      setLoading(true, '画像を最適化しています...');
+      Promise.all(tasks).finally(function() {
+        setLoading(false);
+        renderPendingFiles();
+      });
+    } else {
+      renderPendingFiles();
+    }
+    $('inputFiles').value = '';
+  }
+
+  function renderPendingFiles() {
+    var listEl = $('pendingFileList');
+    var statusEl = $('filePickerStatus');
+
+    if (state.pendingFiles.length === 0) {
+      statusEl.textContent = '選択されていません';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    var totalBytes = state.pendingFiles.reduce(function(sum, f) { return sum + (f.size || 0); }, 0);
+    statusEl.textContent = state.pendingFiles.length + '件選択中（合計 ' + formatBytes(totalBytes) + '）';
+
+    var html = '';
+    for (var i = 0; i < state.pendingFiles.length; i++) {
+      var f = state.pendingFiles[i];
+      var previewHtml = f.kind === 'image' && f.dataUrl
+        ? '<img class="pending-thumb" src="' + escapeHtml(f.dataUrl) + '" alt="">'
+        : '<div class="pending-icon">' + (f.kind === 'pdf' ? '📄' : (f.kind === 'video' ? '🎬' : '📎')) + '</div>';
+
+      var badgeTxt = f.driveFileId ? 'Drive保存済' : (f.isExisting ? '保存済' : '新規添付');
+      html +=
+        '<div class="pending-file-item">' +
+          '<div class="pending-file-info">' +
+            previewHtml +
+            '<div style="min-width:0; flex:1;">' +
+              '<span class="pending-name">' + escapeHtml(f.name) + '</span>' +
+              '<span class="pending-meta">' + escapeHtml(formatBytes(f.size)) + ' ・ ' + badgeTxt + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="remove-file-btn" data-remove-idx="' + i + '" aria-label="削除">✕</button>' +
+        '</div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  function handleSaveManualSubmit(ev) {
+    ev.preventDefault();
+    if (!verifyEditPin()) return;
+
+    var title = ($('inputTitle').value || '').trim();
+    if (!title) {
+      showToast('タイトルを入力してください。', 'error');
+      $('inputTitle').focus();
+      return;
+    }
+
+    var category = $('inputCategory').value;
+    var subcategory = $('inputSubcategory').value;
+    var type = $('inputType').value;
+    var body = $('inputBody').value || '';
+    var links = ($('inputLinks').value || '')
+      .split(/\r?\n/)
+      .map(function(s) { return s.trim(); })
+      .filter(Boolean);
+
+    var nowIso = new Date().toISOString();
+    var existing = state.editingId ? state.manuals.find(function(x) { return x.id === state.editingId; }) : null;
+    var manualId = existing ? existing.id : genId('m');
+    var createdAt = existing ? existing.createdAt : nowIso;
+
+    var cloudMode = isCloudEnabled();
+    setLoading(true, cloudMode ? '資料をアップロード・共有中...' : '端末へ保存中...');
+
+    var finalAttachments = [];
+    var filesToProcess = state.pendingFiles.slice();
+    var chain = Promise.resolve();
+
+    filesToProcess.forEach(function(item, idx) {
+      chain = chain.then(function() {
+        if (item.kind === 'image') {
+          finalAttachments.push({
+            id: item.id,
+            name: item.name,
+            kind: 'image',
+            mimeType: item.mimeType || 'image/jpeg',
+            size: item.size || 0,
+            dataUrl: item.dataUrl || ''
+          });
+          return;
+        }
+
+        // 既にGoogleドライブ保存済み
+        if (item.driveFileId && item.driveUrl) {
+          finalAttachments.push({
+            id: item.id,
+            name: item.name,
+            kind: item.kind,
+            mimeType: item.mimeType,
+            size: item.size,
+            driveFileId: item.driveFileId,
+            driveUrl: item.driveUrl,
+            previewUrl: item.previewUrl || ('https://drive.google.com/file/d/' + item.driveFileId + '/preview')
+          });
+          return;
+        }
+
+        // 新規非画像ファイル（PDF・動画等）
+        if (cloudMode) {
+          setLoading(true, 'Googleドライブへ送信中 (' + (idx + 1) + '/' + filesToProcess.length + ')：' + item.name);
+          var getBlobPromise = item.file
+            ? Promise.resolve(item.file)
+            : (item.localFileKey ? idbGetBlob(item.localFileKey).then(function(r) { return r && r.blob; }) : Promise.resolve(null));
+
+          return getBlobPromise.then(function(blob) {
+            if (!blob) throw new Error('添付ファイル「' + item.name + '」のデータが取得できませんでした');
+            return readFileAsBase64(blob);
+          }).then(function(b64) {
+            return gasPost({
+              action: 'uploadFile',
+              base64Data: b64,
+              fileName: item.name,
+              mimeType: item.mimeType || 'application/octet-stream'
+            });
+          }).then(function(upRes) {
+            finalAttachments.push({
+              id: item.id,
+              name: upRes.name || item.name,
+              kind: item.kind,
+              mimeType: upRes.mimeType || item.mimeType,
+              size: upRes.size || item.size,
+              driveFileId: upRes.driveFileId,
+              driveUrl: upRes.driveUrl,
+              previewUrl: upRes.previewUrl
+            });
+          });
+        } else {
+          // ローカル保存モード（IndexedDBへ格納）
+          if (item.file) {
+            var localKey = 'loc_' + manualId + '_' + item.id;
+            return idbPutBlob(localKey, item.file, { name: item.name, mimeType: item.mimeType }).then(function() {
+              finalAttachments.push({
+                id: item.id,
+                name: item.name,
+                kind: item.kind,
+                mimeType: item.mimeType,
+                size: item.size,
+                localFileKey: localKey
+              });
+            });
+          } else {
+            finalAttachments.push({
+              id: item.id,
+              name: item.name,
+              kind: item.kind,
+              mimeType: item.mimeType,
+              size: item.size,
+              localFileKey: item.localFileKey || ''
+            });
+          }
+        }
+      });
+    });
+
+    chain.then(function() {
+      var manualObj = {
+        id: manualId,
+        category: category,
+        subcategory: subcategory,
+        type: type,
+        title: title,
+        body: body,
+        links: links,
+        attachments: finalAttachments,
+        createdAt: createdAt,
+        updatedAt: nowIso
+      };
+
+      if (cloudMode) {
+        setLoading(true, 'スプレッドシートへ保存中...');
+        return gasPost({
+          action: 'saveManual',
+          manual: manualObj,
+          removedDriveFileIds: state.removedDriveFileIds
+        }).then(function() {
+          return manualObj;
+        });
+      }
+      return manualObj;
+    }).then(function(savedManual) {
+      var idx = state.manuals.findIndex(function(x) { return x.id === savedManual.id; });
+      if (idx >= 0) {
+        state.manuals[idx] = savedManual;
+      } else {
+        state.manuals.unshift(savedManual);
+      }
+      if (cloudMode) {
+        state.cloud.lastSync = new Date().toISOString();
+      }
+      persistLocalState();
+      updateSyncUI();
+      resetForm();
+      switchTab('browse');
+      showToast(cloudMode ? '保存して全スタッフに共有しました！' : 'この端末に保存しました（未連携）', 'success');
+    }).catch(function(err) {
+      showToast('保存エラー: ' + err.message, 'error');
+    }).finally(function() {
+      setLoading(false);
+    });
+  }
+
+  function handleDeleteManual(manualId) {
+    if (!verifyEditPin()) return;
+    var m = state.manuals.find(function(x) { return x.id === manualId; });
+    if (!m) return;
+
+    if (!window.confirm('「' + m.title + '」を削除しますか？\n※クラウド連携時はGoogleドライブ上の添付PDFもゴミ箱へ移動されます。')) {
+      return;
+    }
+
+    var driveIds = m.attachments.map(function(a) { return a.driveFileId; }).filter(Boolean);
+    var localKeys = m.attachments.map(function(a) { return a.localFileKey; }).filter(Boolean);
+
+    var cloudMode = isCloudEnabled();
+    setLoading(true, '資料を削除しています...');
+
+    var delPromise = cloudMode
+      ? gasPost({ action: 'deleteManual', id: manualId, driveFileIds: driveIds })
+      : Promise.resolve();
+
+    delPromise.then(function() {
+      return Promise.all(localKeys.map(idbDeleteBlob));
+    }).then(function() {
+      state.manuals = state.manuals.filter(function(x) { return x.id !== manualId; });
+      persistLocalState();
+      closeModal('detailModal');
+      renderManualList();
+      showToast('資料を削除しました。', 'success');
+    }).catch(function(err) {
+      showToast('削除エラー: ' + err.message, 'error');
+    }).finally(function() {
+      setLoading(false);
+    });
+  }
+
+  /* ================= クラウド連携モーダル ================= */
+  function openCloudModal() {
+    $('inputGasUrl').value = state.cloud.gasUrl || '';
+    $('inputGasKey').value = state.cloud.key || '';
+    $('gasDiagResult').classList.add('hidden');
+    openModal('cloudModal');
+  }
+
+  function handlePingGas() {
+    var url = ($('inputGasUrl').value || '').trim();
+    var key = $('inputGasKey').value || '';
+    var diag = $('gasDiagResult');
+    if (!url) {
+      showToast('GAS URLを入力してください。', 'error');
+      return;
+    }
+    setLoading(true, 'GAS接続テスト中...');
+    gasPost({ action: 'ping' }, url, key).then(function(res) {
+      diag.className = 'diag-box ok';
+      diag.textContent =
+        '接続成功！\n' +
+        '・スプレッドシート: ' + (res.spreadsheetName || '-') + '\n' +
+        '・登録済マニュアル数: ' + (res.manualCount != null ? res.manualCount : 0) + '件\n' +
+        '・Googleドライブ: ' + (res.driveOk ? 'OK' : '要確認') + '（' + (res.driveNote || '') + '）';
+      diag.classList.remove('hidden');
+    }).catch(function(err) {
+      diag.className = 'diag-box ng';
+      diag.textContent = '接続失敗:\n' + err.message;
+      diag.classList.remove('hidden');
+    }).finally(function() {
+      setLoading(false);
+    });
+  }
+
+  function handleSaveGas() {
+    var url = ($('inputGasUrl').value || '').trim();
+    var key = $('inputGasKey').value || '';
+    if (!url || !/^https:\/\/script\.google\.com\/macros\/s\//.test(url)) {
+      showToast('正しいGASウェブアプリURL（https://script.google.com/macros/s/.../exec）を入力してください。', 'error');
+      return;
+    }
+    state.cloud.gasUrl = url;
+    state.cloud.key = key;
+    persistLocalState();
+    updateSyncUI();
+    closeModal('cloudModal');
+    syncFromCloud(false);
+  }
+
+  function copyShareLink(asStaff) {
+    if (!isCloudEnabled()) {
+      showToast('先にGAS URLを保存してください。', 'error');
+      return;
+    }
+    if (window.location.protocol === 'file:') {
+      showToast('ローカルファイル直開きのため共有URLを作成できません。GitHub Pages等へ配置後にご利用ください。', 'error');
+      return;
+    }
+    var base = window.location.origin + window.location.pathname;
+    var params = new URLSearchParams();
+    params.set('gas', state.cloud.gasUrl);
+    if (state.cloud.key) params.set('key', state.cloud.key);
+    if (asStaff) params.set('view', 'staff');
+    var fullUrl = base + '?' + params.toString();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullUrl).then(function() {
+        showToast((asStaff ? '閲覧専用スタッフURL' : '管理者用URL') + 'をコピーしました！', 'success');
+      }).catch(function() {
+        window.prompt('下のURLをコピーして共有してください：', fullUrl);
+      });
+    } else {
+      window.prompt('下のURLをコピーして共有してください：', fullUrl);
+    }
+  }
+
+  function handleBulkSync() {
+    if (!isCloudEnabled()) {
+      showToast('先にGAS URLを保存してください。', 'error');
+      return;
+    }
+    if (!verifyEditPin()) return;
+    if (!window.confirm('この端末の資料（' + state.manuals.length + '件）と分類設定をクラウドへ一括送信しますか？')) {
+      return;
+    }
+
+    setLoading(true, 'ローカル添付ファイルをGoogleドライブへアップロード中...');
+    var preparedManuals = cloneObj(state.manuals);
+    var chain = Promise.resolve();
+
+    preparedManuals.forEach(function(m) {
+      (m.attachments || []).forEach(function(att) {
+        if (att.kind !== 'image' && !att.driveFileId && att.localFileKey) {
+          chain = chain.then(function() {
+            return idbGetBlob(att.localFileKey).then(function(rec) {
+              if (!rec || !rec.blob) return;
+              return readFileAsBase64(rec.blob).then(function(b64) {
+                return gasPost({
+                  action: 'uploadFile',
+                  base64Data: b64,
+                  fileName: att.name,
+                  mimeType: att.mimeType || 'application/octet-stream'
+                });
+              }).then(function(upRes) {
+                att.driveFileId = upRes.driveFileId;
+                att.driveUrl = upRes.driveUrl;
+                att.previewUrl = upRes.previewUrl;
+                delete att.localFileKey;
+              });
+            });
+          });
+        }
+      });
+    });
+
+    chain.then(function() {
+      setLoading(true, 'スプレッドシートへ一括同期中...');
+      return gasPost({
+        action: 'bulkSync',
+        manuals: preparedManuals,
+        config: state.config
+      });
+    }).then(function(res) {
+      state.manuals = preparedManuals;
+      state.cloud.lastSync = res.serverTime || new Date().toISOString();
+      persistLocalState();
+      updateSyncUI();
+      closeModal('cloudModal');
+      showToast('一括送信が完了しました（' + preparedManuals.length + '件）', 'success');
+    }).catch(function(err) {
+      showToast('一括送信エラー: ' + err.message, 'error');
+    }).finally(function() {
+      setLoading(false);
+    });
+  }
+
+  function handleDisconnectGas() {
+    if (!window.confirm('クラウド連携を解除しますか？（スプレッドシート上のデータは消えません）')) return;
+    state.cloud = { gasUrl: '', key: '', lastSync: '' };
+    persistLocalState();
+    updateSyncUI();
+    closeModal('cloudModal');
+    showToast('クラウド連携を解除しました。');
+  }
+
+  /* ================= 分類・設定・バックアップ ================= */
+  function openSettingsModal() {
+    $('toggleStaffMode').checked = Boolean(state.ui.staffMode);
+    $('inputEditPin').value = state.config.editPin || '';
+    $('cfgSalonName').value = state.config.salonName || '';
+    $('cfgMotto').value = state.config.motto || '';
+    $('cfgCategories').value = state.config.categories.join('\n');
+    $('cfgSubcategories').value = state.config.subcategories.join('\n');
+    $('cfgTypes').value = state.config.types.join('\n');
+    openModal('settingsModal');
+  }
+
+  function parseLines(text, fallback) {
+    var arr = String(text || '')
+      .split(/\r?\n/)
+      .map(function(s) { return s.trim(); })
+      .filter(Boolean);
+    return arr.length > 0 ? arr : fallback.slice();
+  }
+
+  function handleSaveSettings() {
+    if (!verifyEditPin()) return;
+
+    var newConfig = {
+      salonName: ($('cfgSalonName').value || '').trim() || DEFAULT_CONFIG.salonName,
+      motto: ($('cfgMotto').value || '').trim() || DEFAULT_CONFIG.motto,
+      categories: parseLines($('cfgCategories').value, DEFAULT_CONFIG.categories),
+      subcategories: parseLines($('cfgSubcategories').value, DEFAULT_CONFIG.subcategories),
+      types: parseLines($('cfgTypes').value, DEFAULT_CONFIG.types),
+      editPin: ($('inputEditPin').value || '').trim()
+    };
+
+    state.config = newConfig;
+    state.ui.staffMode = $('toggleStaffMode').checked;
+    persistLocalState();
+    applyConfigToUI();
+
+    if (isCloudEnabled()) {
+      setLoading(true, '設定をクラウドへ反映中...');
+      gasPost({ action: 'saveConfig', config: state.config }).then(function() {
+        showToast('設定を保存し全スタッフへ反映しました。', 'success');
+        closeModal('settingsModal');
+      }).catch(function(err) {
+        showToast('端末へ保存しましたがクラウド反映に失敗: ' + err.message, 'error');
+      }).finally(function() {
+        setLoading(false);
+      });
+    } else {
+      showToast('設定を保存しました。', 'success');
+      closeModal('settingsModal');
+    }
+  }
+
+  function handleExportJson() {
+    var payload = {
+      app: 'MensJoyManualBase',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      config: state.config,
+      manuals: state.manuals
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    a.href = url;
+    a.download = 'mens-joy-manuals-backup-' + dateStr + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+    showToast('JSONバックアップを書き出しました。', 'success');
+  }
+
+  function handleImportJson(file) {
+    if (!file) return;
+    if (!verifyEditPin()) {
+      $('inputImportJson').value = '';
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var data = JSON.parse(String(reader.result || '{}'));
+        if (!data || !Array.isArray(data.manuals)) {
+          throw new Error('マニュアルバックアップ形式のJSONではありません');
+        }
+        if (!window.confirm('現在の端末データ（' + state.manuals.length + '件）を、バックアップ内の ' + data.manuals.length + '件 で上書き復元しますか？')) {
+          return;
+        }
+        state.manuals = data.manuals.map(normalizeManual);
+        if (data.config && typeof data.config === 'object') {
+          state.config = mergeConfig(data.config);
+        }
+        persistLocalState();
+        applyConfigToUI();
+        renderManualList();
+        closeModal('settingsModal');
+        showToast('JSONから復元しました（' + state.manuals.length + '件）', 'success');
+      } catch (err) {
+        showToast('JSON読み込みエラー: ' + err.message, 'error');
+      } finally {
+        $('inputImportJson').value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ================= モーダル開閉 ================= */
+  function openModal(id) {
+    var el = $(id);
+    if (el) el.classList.add('open');
+  }
+
+  function closeModal(id) {
+    var el = $(id);
+    if (el) el.classList.remove('open');
+    if (id === 'detailModal') {
+      revokeActiveObjectUrls();
+      $('detailModalBody').innerHTML = '';
+    }
+  }
+
+  /* ================= URLパラメータ自動連携 ================= */
+  function applyUrlParamsIfPresent() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var gas = params.get('gas');
+      var key = params.get('key');
+      var view = params.get('view');
+      var changed = false;
+      if (gas && /^https:\/\/script\.google\.com\/macros\/s\//.test(gas)) {
+        state.cloud.gasUrl = gas.trim();
+        if (key != null) state.cloud.key = key;
+        changed = true;
+      }
+      if (view === 'staff') {
+        state.ui.staffMode = true;
+        changed = true;
+      } else if (view === 'admin') {
+        state.ui.staffMode = false;
+        changed = true;
+      }
+      if (changed) {
+        persistLocalState();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ================= イベント登録 ================= */
+  function bindEvents() {
+    // タブ切替
+    $('tabBrowse').addEventListener('click', function() { switchTab('browse'); });
+    $('tabAdd').addEventListener('click', function() {
+      if (state.editingId) resetForm();
+      switchTab('add');
+    });
+
+    // 検索・フィルタ
+    $('searchInput').addEventListener('input', renderManualList);
+    $('filterCategory').addEventListener('change', renderManualList);
+    $('filterSubcategory').addEventListener('change', renderManualList);
+    $('filterType').addEventListener('change', renderManualList);
+    $('sortSelect').addEventListener('change', renderManualList);
+
+    $('mediaFilterChips').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('.filter-chip');
+      if (!btn) return;
+      state.mediaFilter = btn.getAttribute('data-media') || 'all';
+      var chips = $('mediaFilterChips').querySelectorAll('.filter-chip');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('active', chips[i] === btn);
+      }
+      renderManualList();
+    });
+
+    // 一覧カードクリック
+    $('manualList').addEventListener('click', function(ev) {
+      var card = ev.target.closest('.manual-card');
+      if (!card) return;
+      openManualDetail(card.getAttribute('data-manual-id'));
+    });
+
+    // 詳細モーダル内イベント（委譲）
+    $('detailModalBody').addEventListener('click', function(ev) {
+      var previewBtn = ev.target.closest('.btn-toggle-preview');
+      if (previewBtn) {
+        handleTogglePreview(
+          previewBtn.getAttribute('data-manual-id'),
+          previewBtn.getAttribute('data-att-id'),
+          previewBtn
+        );
+        return;
+      }
+      var localBtn = ev.target.closest('.btn-open-local-file');
+      if (localBtn) {
+        openLocalFileNewTab(
+          localBtn.getAttribute('data-local-key'),
+          localBtn.getAttribute('data-file-name')
+        );
+        return;
+      }
+      var imgCard = ev.target.closest('.image-thumb-card');
+      if (imgCard) {
+        $('lightboxImg').src = imgCard.getAttribute('data-lightbox-src');
+        $('lightboxCaption').textContent = imgCard.getAttribute('data-lightbox-cap') || '';
+        $('lightbox').classList.add('open');
+        return;
+      }
+      var editBtn = ev.target.closest('#btnDetailEdit');
+      if (editBtn) {
+        startEditManual(editBtn.getAttribute('data-id'));
+        return;
+      }
+      var delBtn = ev.target.closest('#btnDetailDelete');
+      if (delBtn) {
+        handleDeleteManual(delBtn.getAttribute('data-id'));
+        return;
+      }
+    });
+
+    // ファイル選択＆ドラッグ＆ドロップ
+    $('btnTriggerFile').addEventListener('click', function() {
+      $('inputFiles').click();
+    });
+    $('inputFiles').addEventListener('change', function(ev) {
+      addFilesToPending(ev.target.files);
+    });
+
+    var dz = $('dropzone');
+    ['dragenter', 'dragover'].forEach(function(evtName) {
+      dz.addEventListener(evtName, function(ev) {
+        ev.preventDefault();
+        dz.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function(evtName) {
+      dz.addEventListener(evtName, function(ev) {
+        ev.preventDefault();
+        dz.classList.remove('dragover');
+      });
+    });
+    dz.addEventListener('drop', function(ev) {
+      if (ev.dataTransfer && ev.dataTransfer.files) {
+        addFilesToPending(ev.dataTransfer.files);
+      }
+    });
+
+    // 選択済み添付ファイル削除
+    $('pendingFileList').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('.remove-file-btn');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-remove-idx'), 10);
+      if (isNaN(idx) || idx < 0 || idx >= state.pendingFiles.length) return;
+      var removed = state.pendingFiles.splice(idx, 1)[0];
+      if (removed && removed.driveFileId) {
+        state.removedDriveFileIds.push(removed.driveFileId);
+      }
+      renderPendingFiles();
+    });
+
+    // フォーム送信・キャンセル
+    $('manualForm').addEventListener('submit', handleSaveManualSubmit);
+    $('btnCancelEdit').addEventListener('click', function() {
+      resetForm();
+      switchTab('browse');
+    });
+
+    // ユーティリティバー
+    $('btnRefreshCloud').addEventListener('click', function() { syncFromCloud(false); });
+    $('btnOpenCloudModal').addEventListener('click', openCloudModal);
+    $('btnOpenSettingsModal').addEventListener('click', openSettingsModal);
+    $('btnOpenPrivacyModal').addEventListener('click', function() { openModal('privacyModal'); });
+
+    // クラウドモーダル内
+    $('btnPingGas').addEventListener('click', handlePingGas);
+    $('btnSaveGas').addEventListener('click', handleSaveGas);
+    $('btnCopyStaffLink').addEventListener('click', function() { copyShareLink(true); });
+    $('btnCopyAdminLink').addEventListener('click', function() { copyShareLink(false); });
+    $('btnBulkSyncGas').addEventListener('click', handleBulkSync);
+    $('btnDisconnectGas').addEventListener('click', handleDisconnectGas);
+
+    // 設定モーダル内
+    $('toggleStaffMode').addEventListener('change', function() {
+      // 閲覧モード解除時のみPIN確認
+      if (!$('toggleStaffMode').checked && state.config.editPin) {
+        if (!verifyEditPin()) {
+          $('toggleStaffMode').checked = true;
+          return;
+        }
+      }
+      state.ui.staffMode = $('toggleStaffMode').checked;
+      persistLocalState();
+      applyConfigToUI();
+    });
+    $('btnSaveSettings').addEventListener('click', handleSaveSettings);
+    $('btnExportJson').addEventListener('click', handleExportJson);
+    $('btnImportJsonTrigger').addEventListener('click', function() { $('inputImportJson').click(); });
+    $('inputImportJson').addEventListener('change', function(ev) {
+      if (ev.target.files && ev.target.files[0]) {
+        handleImportJson(ev.target.files[0]);
+      }
+    });
+
+    // ライトボックス閉じる
+    $('btnCloseLightbox').addEventListener('click', function() { $('lightbox').classList.remove('open'); });
+    $('lightbox').addEventListener('click', function(ev) {
+      if (ev.target === $('lightbox')) $('lightbox').classList.remove('open');
+    });
+
+    // 汎用モーダル閉じる
+    var closeBtns = document.querySelectorAll('[data-close]');
+    for (var i = 0; i < closeBtns.length; i++) {
+      closeBtns[i].addEventListener('click', function() {
+        closeModal(this.getAttribute('data-close'));
+      });
+    }
+    var backdrops = document.querySelectorAll('.modal-backdrop');
+    for (var j = 0; j < backdrops.length; j++) {
+      backdrops[j].addEventListener('click', function(ev) {
+        if (ev.target === this) closeModal(this.id);
+      });
+    }
+  }
+
+  /* ================= 初期化 ================= */
+  function init() {
+    var savedManuals = lsGet(LS_MANUALS_KEY, []);
+    state.manuals = Array.isArray(savedManuals) ? savedManuals.map(normalizeManual) : [];
+    state.config = mergeConfig(lsGet(LS_CONFIG_KEY, null));
+    state.cloud = Object.assign({ gasUrl: '', key: '', lastSync: '' }, lsGet(LS_CLOUD_KEY, {}));
+    state.ui = Object.assign({ staffMode: false }, lsGet(LS_UI_KEY, {}));
+
+    applyUrlParamsIfPresent();
+    applyConfigToUI();
+    updateSyncUI();
+    bindEvents();
+    renderManualList();
+
+    if (isCloudEnabled()) {
+      syncFromCloud(true);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
